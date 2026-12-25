@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Новогодний сюрприз 2027 ❄️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ===========================
+           БАЗОВЫЕ ПЕРЕМЕННЫЕ И СБРОС
+           =========================== */
+        :root {
+            --sky-top: #050b18;
+            --sky-mid: #0a192f;
+            --sky-bot: #092425;
+            --gold: #fbbf24;
+            --gold-light: #fef08a;
+            --gold-deep: #d97706;
+            --emerald: #10b981;
+            --rose: #ff4d8d;
+            --glass-bg: rgba(12, 24, 42, 0.56);
+            --glass-border: rgba(255, 232, 163, 0.22);
+            --text-main: #f8fafc;
+            --text-muted: rgba(226, 238, 255, 0.78);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            background: linear-gradient(165deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bot) 100%);
+            color: var(--text-main);
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            touch-action: manipulation;
+        }
+
+        /* ===========================
+           ФОНОВЫЕ АТМОСФЕРНЫЕ ОГНИ
+           =========================== */
+        .bg-atmosphere {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(85px);
+            transition: opacity 1.8s ease;
+        }
+
+        .orb-winter-1 {
+            width: 65vw;
+            height: 65vw;
+            max-width: 520px;
+            max-height: 520px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.22), transparent 70%);
+            bottom: -18%;
+            left: -12%;
+        }
+
+        .orb-winter-2 {
+            width: 60vw;
+            height: 60vw;
+            max-width: 480px;
+            max-height: 480px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.16), transparent 70%);
+            top: -12%;
+            right: -12%;
+        }
+
+        .orb-gold {
+            width: 55vw;
+            height: 55vw;
+            max-width: 420px;
+            max-height: 420px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.18), transparent 70%);
+            top: 35%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Тёплое розово-золотое свечение, которое включается при открытии подарка */
+        .orb-warm-1, .orb-warm-2 {
+            opacity: 0;
+        }
+
+        body.warm-mode .orb-warm-1 {
+            opacity: 0.45;
+        }
+
+        body.warm-mode .orb-warm-2 {
+            opacity: 0.38;
+        }
+
+        .orb-warm-1 {
+            width: 75vw;
+            height: 75vw;
+            max-width: 560px;
+            max-height: 560px;
+            background: radial-gradient(circle, rgba(255, 77, 141, 0.42), transparent 70%);
+            top: 10%;
+            left: -15%;
+        }
+
+        .orb-warm-2 {
+            width: 70vw;
+            height: 70vw;
+            max-width: 520px;
+            max-height: 520px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.38), transparent 70%);
+            bottom: -15%;
+            right: -10%;
+        }
+
+        /* ===========================
+           ВЕРХНЯЯ МЕРЦАЮЩАЯ ГИРЛЯНДА
+           =========================== */
+        .top-garland {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 36px;
+            z-index: 20;
+            pointer-events: none;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            padding: 0 10px;
+            overflow: hidden;
+        }
+
+        .top-garland::before {
+            content: '';
+            position: absolute;
+            top: -14px;
+            left: -2%;
+            width: 104%;
+            height: 26px;
+            border-bottom: 1.5px solid rgba(255, 232, 163, 0.25);
+            border-radius: 50%;
+        }
+
+        .g-bulb {
+            position: relative;
+            width: 8px;
+            height: 12px;
+            margin-top: 8px;
+            border-radius: 50% 50% 60% 60%;
+            background: var(--gold-light);
+            box-shadow: 0 0 10px 2px rgba(251, 191, 36, 0.75);
+            animation: twinkleBulb 2.8s ease-in-out infinite alternate;
+        }
+
+        .g-bulb:nth-child(3n) {
+            background: #fde68a;
+            box-shadow: 0 0 12px 2px rgba(253, 224, 71, 0.8);
+            animation-duration: 2.2s;
+            animation-delay: -0.7s;
+        }
+
+        .g-bulb:nth-child(4n) {
+            background: #bae6fd;
+            box-shadow: 0 0 10px 2px rgba(125, 211, 252, 0.7);
+            animation-duration: 3.1s;
+            animation-delay: -1.4s;
+        }
+
+        .g-bulb:nth-child(5n) {
+            background: #fda4af;
+            box-shadow: 0 0 10px 2px rgba(251, 113, 133, 0.7);
+            animation-duration: 2.5s;
+            animation-delay: -1.9s;
+        }
+
+        @keyframes twinkleBulb {
+            0% { opacity: 0.35; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.12); }
+        }
+
+        /* Кнопка звука в правом верхнем углу */
+        .sound-btn {
+            position: fixed;
+            top: max(18px, env(safe-area-inset-top));
+            right: 16px;
+            z-index: 40;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 232, 163, 0.28);
+            background: rgba(10, 22, 40, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: var(--gold-light);
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .sound-btn:active {
+            transform: scale(0.92);
+        }
+
+        /* Холст для снега, звёзд, искр и салюта */
+        #fx-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* ===========================
+           ЭКРАНЫ И КАРТОЧКИ
+           =========================== */
+        .screen {
+            position: fixed;
+            inset: 0;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.96);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 0.65s;
+        }
+
+        .screen.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        .glass-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 36px 26px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48),
+                        0 0 36px rgba(251, 191, 36, 0.08),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            position: relative;
+        }
+
+        body.warm-mode .glass-card.warm-card {
+            border-color: rgba(255, 165, 195, 0.34);
+            box-shadow: 0 24px 65px rgba(0, 0, 0, 0.5),
+                        0 0 42px rgba(255, 77, 141, 0.2),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+
+        /* Анимированная стартовая иконка (Новогодний подарок) */
+        .hero-badge {
+            width: 88px;
+            height: 88px;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.7rem;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.22) 0%, rgba(16, 185, 129, 0.14) 70%);
+            border: 1px solid rgba(251, 191, 36, 0.38);
+            box-shadow: 0 0 32px rgba(251, 191, 36, 0.28);
+            animation: floatHero 3s ease-in-out infinite;
+        }
+
+        @keyframes floatHero {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-7px) scale(1.04); }
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5.2vw, 1.9rem);
+            font-weight: 700;
+            line-height: 1.28;
+            margin-bottom: 14px;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #ffffff 25%, #fef08a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: clamp(0.94rem, 3.6vw, 1.04rem);
+            color: var(--text-muted);
+            line-height: 1.58;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        /* ===========================
+           КНОПКИ
+           =========================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px 34px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 1.04rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            outline: none;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.25s ease,
+                        background 0.25s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%);
+            color: #1c1204;
+            box-shadow: 0 10px 28px rgba(245, 158, 11, 0.4),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.55);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 14px 36px rgba(251, 191, 36, 0.55);
+        }
+
+        .btn-warm {
+            background: linear-gradient(135deg, #ff4d8d 0%, #f59e0b 100%);
+            color: #ffffff;
+            box-shadow: 0 10px 30px rgba(255, 77, 141, 0.45),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.38);
+        }
+
+        .btn-warm:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 14px 38px rgba(255, 77, 141, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        /* ===========================
+           ЭКРАН 2: МИНИ-ИГРА И ГИРЛЯНДА
+           =========================== */
+        #screen-game {
+            justify-content: flex-start;
+            padding: 0;
+        }
+
+        .game-hud {
+            position: relative;
+            z-index: 15;
+            width: 100%;
+            max-width: 440px;
+            margin-top: max(42px, calc(env(safe-area-inset-top) + 28px));
+            padding: 0 20px;
+            pointer-events: none;
+        }
+
+        .hud-box {
+            background: rgba(8, 18, 34, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            border-radius: 22px;
+            padding: 14px 18px 16px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .hud-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--gold-light);
+        }
+
+        .hud-hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Прогресс-бар в стиле золотой гирлянды (10 лампочек) */
+        .garland-progress {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 2px;
+        }
+
+        .garland-progress::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            right: 8px;
+            top: 50%;
+            height: 2px;
+            background: rgba(255, 232, 163, 0.22);
+            transform: translateY(-50%);
+            z-index: 0;
+        }
+
+        .p-bulb {
+            position: relative;
+            z-index: 1;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1.5px solid rgba(255, 232, 163, 0.28);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .p-bulb.lit {
+            background: radial-gradient(circle, #fffbeb 15%, #fbbf24 75%);
+            border-color: #fef08a;
+            box-shadow: 0 0 12px 3px rgba(251, 191, 36, 0.85);
+            transform: scale(1.22);
+        }
+
+        /* Игровая зона */
+        #game-area {
+            position: fixed;
+            inset: 0;
+            z-index: 8;
+            overflow: hidden;
+        }
+
+        .winter-item {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 68px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            cursor: pointer;
+            will-change: transform;
+            touch-action: manipulation;
+            filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.72));
+            transition: filter 0.15s ease;
+        }
+
+        .winter-item:active {
+            filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.95));
+        }
+
+        /* Всплывающее новогоднее пожелание */
+        .wish-pop {
+            position: fixed;
+            z-index: 28;
+            pointer-events: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #fffbeb;
+            background: rgba(10, 22, 42, 0.82);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 9px 16px;
+            border-radius: 999px;
+            white-space: nowrap;
+            box-shadow: 0 8px 26px rgba(251, 191, 36, 0.25);
+            transform: translate(-50%, -50%);
+            animation: floatWish 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes floatWish {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -15%) scale(0.78);
+            }
+            18% {
+                opacity: 1;
+                transform: translate(-50%, -60%) scale(1.03);
+            }
+            80% {
+                opacity: 1;
+                transform: translate(-50%, -125%) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -160%) scale(0.94);
+            }
+        }
+
+        /* ===========================
+           ЭКРАН 3: ОТКРЫТИЕ ПОДАРКА И ПРИЗНАНИЕ
+           =========================== */
+        .gift-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        .gift-stage.hidden {
+            display: none;
+        }
+
+        .gift-box-btn {
+            width: 138px;
+            height: 138px;
+            border-radius: 32px;
+            border: 1.5px solid rgba(251, 191, 36, 0.48);
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.26) 0%, rgba(217, 119, 6, 0.14) 70%);
+            box-shadow: 0 0 45px rgba(251, 191, 36, 0.35),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+            font-size: 4.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-bottom: 24px;
+            animation: giftPulse 2s ease-in-out infinite;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .gift-box-btn:hover {
+            transform: scale(1.07);
+        }
+
+        .gift-box-btn.opening {
+            animation: none;
+            transform: scale(1.35);
+            opacity: 0;
+        }
+
+        @keyframes giftPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 36px rgba(251, 191, 36, 0.32); }
+            25% { transform: scale(1.05) rotate(-3deg); }
+            50% { transform: scale(1.08) rotate(3deg); box-shadow: 0 0 56px rgba(251, 191, 36, 0.6); }
+            75% { transform: scale(1.04) rotate(-2deg); }
+        }
+
+        .confession-stage {
+            display: none;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .confession-stage.visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .confession-text {
+            font-size: clamp(1.2rem, 4.7vw, 1.5rem);
+            font-weight: 600;
+            line-height: 1.52;
+            margin-bottom: 32px;
+            min-height: 4.6em;
+            color: #ffffff;
+            text-shadow: 0 0 22px rgba(255, 140, 180, 0.38);
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background: var(--gold);
+            margin-left: 3px;
+            vertical-align: -0.15em;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .actions-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            min-height: 58px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+
+        .actions-row.ready {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        #btn-yes {
+            z-index: 12;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+
+        #btn-no {
+            z-index: 35;
+            white-space: nowrap;
+            transition: left 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        top 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        background 0.2s ease;
+        }
+
+        /* ===========================
+           ЭКРАН 4: ФИНАЛ И САЛЮТ
+           =========================== */
+        .final-title {
+            font-size: clamp(1.65rem, 6vw, 2.2rem);
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #ffffff 15%, #fef08a 60%, #ff8cc6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+    <!-- Фоновые градиенты -->
+    <div class="bg-atmosphere">
+        <div class="orb orb-winter-1"></div>
+        <div class="orb orb-winter-2"></div>
+        <div class="orb orb-gold"></div>
+        <div class="orb orb-warm-1"></div>
+        <div class="orb orb-warm-2"></div>
+    </div>
+
+    <!-- Мерцающая новогодняя гирлянда сверху -->
+    <div class="top-garland" id="top-garland" aria-hidden="true"></div>
+
+    <!-- Кнопка вкл/выкл звука -->
+    <button id="sound-toggle" class="sound-btn" aria-label="Включить или выключить звук" title="Звук">🔊</button>
+
+    <!-- Canvas для снега, звёзд, искр и салюта -->
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- ЭКРАН 1: Стартовый (100% новогодняя маскировка) -->
+    <section id="screen-start" class="screen active">
+        <div class="glass-card">
+            <div class="hero-badge">🎄</div>
+            <h1>С наступающим 2027! ❄️</h1>
+            <p class="subtitle">Я приготовил для тебя маленький новогодний сюрприз. Поймай 10 волшебных огоньков, чтобы открыть главный подарок!</p>
+            <button id="btn-start" class="btn btn-gold">Начать ✨</button>
+        </div>
+    </section>
+
+    <!-- ЭКРАН 2: Мини-игра «Поймай 10 новогодних огоньков» -->
+    <section id="screen-game" class="screen">
+        <div class="game-hud">
+            <div class="hud-box">
+                <div class="hud-top">
+                    <span id="score-label">Огоньков: 0 / 10</span>
+                    <span class="hud-hint">Лови огоньки ✨</span>
+                </div>
+                <div class="garland-progress" id="garland-progress"></div>
+            </div>
+        </div>
+        <div id="game-area"></div>
+    </section>
+
+    <!-- ЭКРАН 3: Открытие подарка и признание -->
+    <section id="screen-gift" class="screen">
+        <div class="glass-card warm-card" id="confession-card">
+            <!-- Этап 3А: Подарочная коробка -->
+            <div class="gift-stage" id="gift-stage">
+                <button id="btn-open-gift" class="gift-box-btn" aria-label="Открыть подарок">🎁</button>
+                <h1 style="margin-bottom: 10px;">Все огоньки собраны! ✨</h1>
+                <p class="subtitle" style="margin-bottom: 22px;">Нажми, чтобы открыть подарок 🎁</p>
+                <button id="btn-open-gift-text" class="btn btn-gold">Открыть подарок 🎁</button>
+            </div>
+
+            <!-- Этап 3Б: Признание -->
+            <div class="confession-stage" id="confession-stage">
+                <div class="hero-badge" style="width:68px; height:68px; font-size:2rem; margin-bottom:18px; background:radial-gradient(circle, rgba(255,77,141,0.28), rgba(251,191,36,0.18)); border-color:rgba(255,130,180,0.45);">✨</div>
+                <p id="confession-text" class="confession-text"></p>
+                <div class="actions-row" id="actions-row">
+                    <button id="btn-yes" class="btn btn-warm">Да! ❤️</button>
+                    <button id="btn-no" class="btn btn-secondary">Нет</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЭКРАН 4: Финал после нажатия «Да! ❤️» -->
+    <section id="screen-celebration" class="screen">
+        <div class="glass-card warm-card">
+            <h1 class="final-title">Лучший подарок на этот Новый год! ✨❤️</h1>
+            <p class="subtitle" style="color: rgba(255, 250, 240, 0.92); font-size: 1.06rem;">
+                Теперь 2027-й точно будет особенным. Жду твоё сообщение 😉
+            </p>
+            <button id="btn-more-fireworks" class="btn btn-gold">Ещё салют! 🎆</button>
+        </div>
+    </section>
+
+    <script>
+        (function () {
+            'use strict';
+
+            /* ===========================
+               КОНФИГУРАЦИЯ И ТЕКСТЫ
+               =========================== */
+            const TARGET_SCORE = 10;
+            const CONFESSION_TEXT = 'Не хочу больше тянуть: ты мне безумно нравишься. Ты согласна быть моей девушкой?';
+
+            const WISHES = [
+                'Волшебства в новом году ✨',
+                'Побольше поводов для улыбки ❄️',
+                'Пусть сбываются все мечты 🎄',
+                'Тепла и уюта каждый день 🌟',
+                'Самых ярких моментов в 2027 ✨',
+                'Кстати, ты невероятно красивая ❄️',
+                'С тобой каждый день особенный 💫',
+                'Твоя улыбка — лучше любого праздника ✨',
+                'Почти готово... главный подарок рядом 🎁',
+                'Сюрприз открывается! ✨'
+            ];
+
+            const WINTER_ITEMS = ['✨', '❄️', '🎄', '🎁', '🌟'];
+
+            const NO_EXCUSES = [
+                'Замело снегом ❄️',
+                'Кнопка замёрзла 🥶',
+                'Ой, скользко!',
+                'Не туда 😉',
+                'Слишком холодно ❄️',
+                'Попробуй другую ✨'
+            ];
+
+            /* ===========================
+               ЭЛЕМЕНТЫ DOM
+               =========================== */
+            const screens = {
+                start: document.getElementById('screen-start'),
+                game: document.getElementById('screen-game'),
+                gift: document.getElementById('screen-gift'),
+                celebration: document.getElementById('screen-celebration')
+            };
+
+            const topGarland = document.getElementById('top-garland');
+            const soundToggleBtn = document.getElementById('sound-toggle');
+            const btnStart = document.getElementById('btn-start');
+            const scoreLabel = document.getElementById('score-label');
+            const garlandProgress = document.getElementById('garland-progress');
+            const gameArea = document.getElementById('game-area');
+
+            const giftStage = document.getElementById('gift-stage');
+            const btnOpenGift = document.getElementById('btn-open-gift');
+            const btnOpenGiftText = document.getElementById('btn-open-gift-text');
+            const confessionStage = document.getElementById('confession-stage');
+            const confessionCard = document.getElementById('confession-card');
+            const confessionTextEl = document.getElementById('confession-text');
+            const actionsRow = document.getElementById('actions-row');
+            const btnYes = document.getElementById('btn-yes');
+            const btnNo = document.getElementById('btn-no');
+            const btnMoreFireworks = document.getElementById('btn-more-fireworks');
+
+            const canvas = document.getElementById('fx-canvas');
+            const ctx = canvas.getContext('2d');
+
+            /* ===========================
+               WEB AUDIO API (КОЛОКОЛЬЧИКИ)
+               =========================== */
+            let audioCtx = null;
+            let soundEnabled = true;
+
+            function initAudio() {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) {
+                        audioCtx = new AudioContext();
+                    }
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+            }
+
+            // Мягкий волшебный звук колокольчика
+            function playChime(stepIndex = 0) {
+                if (!soundEnabled) return;
+                initAudio();
+                if (!audioCtx) return;
+
+                try {
+                    const now = audioCtx.currentTime;
+                    // Пентатоническая шкала для приятного новогоднего звучания
+                    const notes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51, 1567.98, 1760.00];
+                    const freq = notes[stepIndex % notes.length];
+
+                    const osc = audioCtx.createOscillator();
+                    const osc2 = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+
+                    osc.type = 'sine';
+                    osc2.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now);
+                    osc2.frequency.setValueAtTime(freq * 2, now);
+
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.65);
+
+                    osc.connect(gain);
+                    osc2.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(now);
+                    osc2.start(now);
+                    osc.stop(now + 0.68);
+                    osc2.stop(now + 0.68);
+                } catch (e) {
+                    // Игнорируем возможные ограничения автовоспроизведения
+                }
+            }
+
+            // Аккорд при открытии подарка или нажатии «Да!»
+            function playMagicChord() {
+                if (!soundEnabled) return;
+                initAudio();
+                if (!audioCtx) return;
+                [0, 2, 4, 5].forEach((n, idx) => {
+                    setTimeout(() => playChime(n + 2), idx * 90);
+                });
+            }
+
+            soundToggleBtn.addEventListener('click', () => {
+                soundEnabled = !soundEnabled;
+                soundToggleBtn.textContent = soundEnabled ? '🔊' : '🔇';
+                if (soundEnabled) {
+                    initAudio();
+                    playChime(4);
+                }
+            });
+
+            /* ===========================
+               СОСТОЯНИЕ ИГРЫ
+               =========================== */
+            let currentScreen = 'start';
+            let score = 0;
+            let gameRunning = false;
+            let fallingItems = [];
+            let spawnTimer = null;
+            let typingTimer = null;
+            let fireworkTimer = null;
+            let giftOpened = false;
+
+            let noAttempts = 0;
+            let noEscaped = false;
+            let yesScale = 1;
+
+            // Частицы Canvas
+            let stars = [];
+            let snowflakes = [];
+            let burstParticles = [];
+            let progressBulbs = [];
+
+            /* ===========================
+               ИНИЦИАЛИЗАЦИЯ ГИРЛЯНД
+               =========================== */
+            function buildTopGarland() {
+                topGarland.innerHTML = '';
+                const count = Math.max(10, Math.min(22, Math.floor(window.innerWidth / 42)));
+                for (let i = 0; i < count; i++) {
+                    const bulb = document.createElement('span');
+                    bulb.className = 'g-bulb';
+                    topGarland.appendChild(bulb);
+                }
+            }
+
+            function buildProgressGarland() {
+                garlandProgress.innerHTML = '';
+                progressBulbs = [];
+                for (let i = 0; i < TARGET_SCORE; i++) {
+                    const b = document.createElement('span');
+                    b.className = 'p-bulb';
+                    garlandProgress.appendChild(b);
+                    progressBulbs.push(b);
+                }
+            }
+
+            function showScreen(name) {
+                currentScreen = name;
+                Object.keys(screens).forEach((key) => {
+                    screens[key].classList.toggle('active', key === name);
+                });
+            }
+
+            /* ===========================
+               CANVAS: ЗВЁЗДЫ, СНЕГ, ИСКРЫ, САЛЮТ
+               =========================== */
+            function resizeCanvas() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = window.innerWidth * dpr;
+                canvas.height = window.innerHeight * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function initSkyAndSnow() {
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+
+                stars = [];
+                const starCount = Math.min(60, Math.floor((w * h) / 14000));
+                for (let i = 0; i < starCount; i++) {
+                    stars.push({
+                        x: Math.random() * w,
+                        y: Math.random() * h * 0.72,
+                        r: Math.random() * 1.4 + 0.4,
+                        phase: Math.random() * Math.PI * 2,
+                        speed: 0.015 + Math.random() * 0.025
+                    });
+                }
+
+                snowflakes = [];
+                const snowCount = Math.min(70, Math.floor((w * h) / 11000));
+                for (let i = 0; i < snowCount; i++) {
+                    snowflakes.push({
+                        x: Math.random() * w,
+                        y: Math.random() * h,
+                        r: Math.random() * 2.6 + 1,
+                        vy: Math.random() * 0.9 + 0.45,
+                        vx: (Math.random() - 0.5) * 0.35,
+                        phase: Math.random() * Math.PI * 2,
+                        alpha: Math.random() * 0.55 + 0.25
+                    });
+                }
+            }
+
+            // Взрыв искр, снежинок или сердечек
+            function spawnBurst(x, y, count = 22, mode = 'winter') {
+                const palettes = {
+                    winter: ['#fef08a', '#fbbf24', '#ffffff', '#bae6fd'],
+                    gift: ['#fbbf24', '#fef08a', '#ff4d8d', '#fda4af', '#ffffff'],
+                    firework: ['#fbbf24', '#fef08a', '#ff4d8d', '#f472b6', '#bae6fd', '#ffffff']
+                };
+                const colors = palettes[mode] || palettes.winter;
+
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+                    const speed = Math.random() * (mode === 'firework' ? 5.2 : 4.0) + 1.5;
+
+                    let type = 'circle';
+                    if (mode === 'winter') {
+                        type = Math.random() > 0.65 ? 'flake' : 'circle';
+                    } else {
+                        const r = Math.random();
+                        if (r > 0.58) type = 'heart';
+                        else if (r > 0.32) type = 'flake';
+                    }
+
+                    burstParticles.push({
+                        x,
+                        y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - (mode === 'firework' ? 1.2 : 0.4),
+                        size: type === 'heart' ? Math.random() * 7 + 5.5 : Math.random() * 4 + 2,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        alpha: 1,
+                        decay: Math.random() * 0.015 + 0.012,
+                        gravity: mode === 'firework' ? 0.075 : 0.045,
+                        type,
+                        rotation: Math.random() * Math.PI * 2,
+                        vRot: (Math.random() - 0.5) * 0.12
+                    });
+                }
+            }
+
+            function drawMiniHeart(ctx, x, y, size, color, rotation) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(rotation);
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                const s = size * 0.5;
+                ctx.moveTo(0, s * 0.4);
+                ctx.bezierCurveTo(-s, -s * 0.4, -s * 1.1, s * 0.9, 0, s * 1.5);
+                ctx.bezierCurveTo(s * 1.1, s * 0.9, s, -s * 0.4, 0, s * 0.4);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function drawMiniFlake(ctx, x, y, size, color, rotation) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(rotation);
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                for (let i = 0; i < 3; i++) {
+                    ctx.moveTo(-size, 0);
+                    ctx.lineTo(size, 0);
+                    ctx.rotate(Math.PI / 3);
+                }
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            function launchFireworkSalvo() {
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                spawnBurst(w * (0.2 + Math.random() * 0.6), h * (0.18 + Math.random() * 0.36), 38, 'firework');
+                setTimeout(() => {
+                    spawnBurst(w * (0.18 + Math.random() * 0.64), h * (0.2 + Math.random() * 0.35), 34, 'firework');
+                }, 220);
+            }
+
+            function startFireworks() {
+                stopFireworks();
+                launchFireworkSalvo();
+                fireworkTimer = setInterval(launchFireworkSalvo, 1100);
+            }
+
+            function stopFireworks() {
+                if (fireworkTimer) {
+                    clearInterval(fireworkTimer);
+                    fireworkTimer = null;
+                }
+            }
+
+            /* ===========================
+               ЭКРАН 2: МИНИ-ИГРА
+               =========================== */
+            function startGame() {
+                initAudio();
+                playChime(0);
+                score = 0;
+                gameRunning = true;
+                clearFallingItems();
+                updateHud();
+                showScreen('game');
+
+                // Сразу выпускаем 3 огонька
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(() => {
+                        if (gameRunning) createWinterItem(true);
+                    }, i * 240);
+                }
+
+                spawnTimer = setInterval(() => {
+                    if (gameRunning && fallingItems.length < 7) {
+                        createWinterItem(false);
+                    }
+                }, 650);
+            }
+
+            function clearFallingItems() {
+                fallingItems.forEach((item) => item.el.remove());
+                fallingItems = [];
+            }
+
+            function updateHud() {
+                scoreLabel.textContent = `Огоньков: ${score} / ${TARGET_SCORE}`;
+                progressBulbs.forEach((b, idx) => {
+                    b.classList.toggle('lit', idx < score);
+                });
+            }
+
+            function createWinterItem(initialSpread) {
+                const emoji = WINTER_ITEMS[Math.floor(Math.random() * WINTER_ITEMS.length)];
+                const el = document.createElement('div');
+                el.className = 'winter-item';
+                el.textContent = emoji;
+
+                const margin = 40;
+                const baseX = margin + Math.random() * Math.max(40, window.innerWidth - margin * 2 - 68);
+                const startY = initialSpread
+                    ? 140 + Math.random() * Math.max(120, window.innerHeight - 280)
+                    : -70;
+
+                const itemObj = {
+                    el,
+                    baseX,
+                    x: baseX,
+                    y: startY,
+                    speedY: 1.05 + Math.random() * 1.05,
+                    swayAmp: 18 + Math.random() * 24,
+                    swayFreq: 0.016 + Math.random() * 0.015,
+                    phase: Math.random() * Math.PI * 2,
+                    collected: false
+                };
+
+                el.addEventListener('pointerdown', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    collectItem(itemObj, e.clientX, e.clientY);
+                });
+
+                gameArea.appendChild(el);
+                fallingItems.push(itemObj);
+            }
+
+            function collectItem(itemObj, clientX, clientY) {
+                if (itemObj.collected || !gameRunning) return;
+                itemObj.collected = true;
+
+                playChime(score);
+                spawnBurst(clientX, clientY, 22, 'winter');
+
+                const wishText = WISHES[Math.min(score, WISHES.length - 1)];
+                showWishPopup(clientX, clientY, wishText);
+
+                itemObj.el.remove();
+                fallingItems = fallingItems.filter((i) => i !== itemObj);
+
+                score += 1;
+                updateHud();
+
+                if (score >= TARGET_SCORE) {
+                    gameRunning = false;
+                    if (spawnTimer) {
+                        clearInterval(spawnTimer);
+                        spawnTimer = null;
+                    }
+                    setTimeout(() => {
+                        clearFallingItems();
+                        openGiftScreen();
+                    }, 850);
+                }
+            }
+
+            function showWishPopup(x, y, text) {
+                const pop = document.createElement('div');
+                pop.className = 'wish-pop';
+                pop.textContent = text;
+
+                const safeX = Math.max(125, Math.min(window.innerWidth - 125, x));
+                const safeY = Math.max(130, Math.min(window.innerHeight - 70, y));
+
+                pop.style.left = `${safeX}px`;
+                pop.style.top = `${safeY}px`;
+                document.body.appendChild(pop);
+
+                setTimeout(() => pop.remove(), 1600);
+            }
+
+            /* ===========================
+               ЭКРАН 3: ПОДАРОК -> ПРИЗНАНИЕ
+               =========================== */
+            function openGiftScreen() {
+                giftOpened = false;
+                giftStage.classList.remove('hidden');
+                btnOpenGift.classList.remove('opening');
+                confessionStage.classList.remove('visible');
+                actionsRow.classList.remove('ready');
+                resetNoButton();
+                showScreen('gift');
+            }
+
+            function triggerGiftOpen() {
+                if (giftOpened) return;
+                giftOpened = true;
+
+                playMagicChord();
+
+                // Вспышка золотых искр и сердечек из центра коробки
+                const rect = btnOpenGift.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                spawnBurst(cx, cy, 48, 'gift');
+
+                btnOpenGift.classList.add('opening');
+
+                // Плавно теплеет атмосфера на фоне
+                document.body.classList.add('warm-mode');
+
+                setTimeout(() => {
+                    giftStage.classList.add('hidden');
+                    confessionStage.classList.add('visible');
+                    typeConfessionText(CONFESSION_TEXT);
+                }, 420);
+            }
+
+            function typeConfessionText(fullText) {
+                if (typingTimer) clearInterval(typingTimer);
+                confessionTextEl.innerHTML = '';
+                let index = 0;
+
+                const cursor = document.createElement('span');
+                cursor.className = 'typing-cursor';
+                confessionTextEl.appendChild(cursor);
+
+                typingTimer = setInterval(() => {
+                    if (index < fullText.length) {
+                        cursor.insertAdjacentText('beforebegin', fullText.charAt(index));
+                        index++;
+                    } else {
+                        clearInterval(typingTimer);
+                        typingTimer = null;
+                        setTimeout(() => {
+                            cursor.remove();
+                            actionsRow.classList.add('ready');
+                        }, 350);
+                    }
+                }, 40);
+            }
+
+            function resetNoButton() {
+                noAttempts = 0;
+                noEscaped = false;
+                yesScale = 1;
+
+                btnYes.style.transform = 'scale(1)';
+                btnNo.textContent = 'Нет';
+                btnNo.style.position = '';
+                btnNo.style.left = '';
+                btnNo.style.top = '';
+
+                if (btnNo.parentNode !== actionsRow) {
+                    actionsRow.appendChild(btnNo);
+                }
+            }
+
+            function dodgeNoButton(e) {
+                if (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                if (currentScreen !== 'gift' || !giftOpened) return;
+
+                btnNo.textContent = NO_EXCUSES[noAttempts % NO_EXCUSES.length];
+                noAttempts++;
+
+                yesScale = Math.min(1.36, 1 + noAttempts * 0.07);
+                btnYes.style.transform = `scale(${yesScale})`;
+
+                if (!noEscaped) {
+                    const rect = btnNo.getBoundingClientRect();
+                    noEscaped = true;
+                    document.body.appendChild(btnNo);
+                    btnNo.style.position = 'fixed';
+                    btnNo.style.left = `${rect.left}px`;
+                    btnNo.style.top = `${rect.top}px`;
+                    void btnNo.offsetWidth;
+                }
+
+                const btnRect = btnNo.getBoundingClientRect();
+                const cardRect = confessionCard.getBoundingClientRect();
+                const pad = 16;
+                const topSafe = 54;
+
+                const maxX = Math.max(pad, window.innerWidth - btnRect.width - pad);
+                const maxY = Math.max(topSafe, window.innerHeight - btnRect.height - pad);
+
+                let nextX = pad;
+                let nextY = topSafe;
+
+                // Подбираем позицию строго внутри экрана, не перекрывая карточку с вопросом
+                for (let tries = 0; tries < 28; tries++) {
+                    const cx = pad + Math.random() * (maxX - pad);
+                    const cy = topSafe + Math.random() * (maxY - topSafe);
+
+                    const overlapsCard =
+                        cx < cardRect.right + 10 &&
+                        cx + btnRect.width > cardRect.left - 10 &&
+                        cy < cardRect.bottom + 10 &&
+                        cy + btnRect.height > cardRect.top - 10;
+
+                    nextX = cx;
+                    nextY = cy;
+                    if (!overlapsCard) break;
+                }
+
+                btnNo.style.left = `${Math.round(nextX)}px`;
+                btnNo.style.top = `${Math.round(nextY)}px`;
+            }
+
+            /* ===========================
+               ГЛАВНЫЙ ЦИКЛ АНИМАЦИИ
+               =========================== */
+            function animateLoop() {
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+
+                ctx.clearRect(0, 0, w, h);
+
+                // 1. Мерцающие звёзды
+                for (let i = 0; i < stars.length; i++) {
+                    const st = stars[i];
+                    st.phase += st.speed;
+                    const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(st.phase));
+                    ctx.beginPath();
+                    ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 248, 220, ${alpha})`;
+                    ctx.fill();
+                }
+
+                // 2. Плавный падающий снег
+                for (let i = 0; i < snowflakes.length; i++) {
+                    const f = snowflakes[i];
+                    f.y += f.vy;
+                    f.phase += 0.015;
+                    f.x += f.vx + Math.sin(f.phase) * 0.35;
+
+                    if (f.y > h + 8) {
+                        f.y = -8;
+                        f.x = Math.random() * w;
+                    }
+                    if (f.x < -8) f.x = w + 8;
+                    if (f.x > w + 8) f.x = -8;
+
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+                    ctx.fill();
+                }
+
+                // 3. Частицы искр, снежинок и салюта
+                for (let i = burstParticles.length - 1; i >= 0; i--) {
+                    const p = burstParticles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += p.gravity;
+                    p.vx *= 0.985;
+                    p.alpha -= p.decay;
+                    p.rotation += p.vRot;
+
+                    if (p.alpha <= 0) {
+                        burstParticles.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.alpha);
+                    if (p.type === 'heart') {
+                        drawMiniHeart(ctx, p.x, p.y, p.size, p.color, p.rotation);
+                    } else if (p.type === 'flake') {
+                        drawMiniFlake(ctx, p.x, p.y, p.size, p.color, p.rotation);
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2);
+                        ctx.fillStyle = p.color;
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+
+                // 4. Падающие новогодние огоньки в мини-игре
+                if (gameRunning && fallingItems.length > 0) {
+                    for (let i = fallingItems.length - 1; i >= 0; i--) {
+                        const item = fallingItems[i];
+                        item.y += item.speedY;
+                        item.phase += item.swayFreq;
+                        item.x = item.baseX + Math.sin(item.phase) * item.swayAmp;
+
+                        const clampedX = Math.max(8, Math.min(w - 76, item.x));
+                        item.el.style.transform = `translate3d(${clampedX}px, ${item.y}px, 0)`;
+
+                        if (item.y > h + 80) {
+                            item.el.remove();
+                            fallingItems.splice(i, 1);
+                        }
+                    }
+                }
+
+                requestAnimationFrame(animateLoop);
+            }
+
+            /* ===========================
+               ОБРАБОТЧИКИ СОБЫТИЙ
+               =========================== */
+            btnStart.addEventListener('click', startGame);
+            btnOpenGift.addEventListener('click', triggerGiftOpen);
+            btnOpenGiftText.addEventListener('click', triggerGiftOpen);
+
+            btnNo.addEventListener('mouseenter', dodgeNoButton);
+            btnNo.addEventListener('touchstart', dodgeNoButton, { passive: false });
+            btnNo.addEventListener('pointerdown', (e) => {
+                if (e.pointerType !== 'mouse') dodgeNoButton(e);
+            });
+
+            btnYes.addEventListener('click', () => {
+                playMagicChord();
+                resetNoButton();
+                showScreen('celebration');
+                startFireworks();
+            });
+
+            btnMoreFireworks.addEventListener('click', () => {
+                playMagicChord();
+                launchFireworkSalvo();
+            });
+
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                initSkyAndSnow();
+                buildTopGarland();
+                if (noEscaped && currentScreen === 'gift') {
+                    const rect = btnNo.getBoundingClientRect();
+                    const safeX = Math.max(16, Math.min(window.innerWidth - rect.width - 16, rect.left));
+                    const safeY = Math.max(54, Math.min(window.innerHeight - rect.height - 16, rect.top));
+                    btnNo.style.left = `${safeX}px`;
+                    btnNo.style.top = `${safeY}px`;
+                }
+            });
+
+            /* ===========================
+               ЗАПУСК ПРИ ЗАГРУЗКЕ
+               =========================== */
+            window.onload = function () {
+                resizeCanvas();
+                initSkyAndSnow();
+                buildTopGarland();
+                buildProgressGarland();
+                animateLoop();
+            };
+        })();
+    </script>
+</body>
+</html>
